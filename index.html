@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FinTrack</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+
+  <body>
+    <h1>FinTrack</h1>
+
+    <div class="top-bar">
+      <button onclick="logout()">Sair</button>
+    </div>
+
+    <div class="resumo">
+      <div class="card receita">
+        <h3>Receitas</h3>
+        <p id="totalReceita">R$ 0</p>
+      </div>
+
+      <div class="card despesa">
+        <h3>Despesas</h3>
+        <p id="totalDespesa">R$ 0</p>
+      </div>
+
+      <div class="card saldo">
+        <h3>Saldo</h3>
+        <p id="saldoTotal">R$ 0</p>
+      </div>
+    </div>
+
+    <div class="form">
+      <input type="text" id="descricao" placeholder="Descrição" />
+      <input type="number" id="valor" placeholder="Valor" />
+
+      <select id="tipo">
+        <option value="Receita">Receita</option>
+        <option value="Despesa">Despesa</option>
+      </select>
+
+      <select id="mes">
+        <option value="Janeiro">Janeiro</option>
+        <option value="Fevereiro">Fevereiro</option>
+        <option value="Março">Março</option>
+        <option value="Abril">Abril</option>
+        <option value="Maio">Maio</option>
+        <option value="Junho">Junho</option>
+        <option value="Julho">Julho</option>
+        <option value="Agosto">Agosto</option>
+        <option value="Setembro">Setembro</option>
+        <option value="Outubro">Outubro</option>
+        <option value="Novembro">Novembro</option>
+        <option value="Dezembro">Dezembro</option>
+      </select>
+
+      <button class="primary" onclick="adicionarRegistro()">Adicionar</button>
+    </div>
+
+    <select id="filtroMes" onchange="carregarRegistros()">
+      <option value="Todos">Todos os meses</option>
+      <option value="Janeiro">Janeiro</option>
+      <option value="Fevereiro">Fevereiro</option>
+      <option value="Março">Março</option>
+      <option value="Abril">Abril</option>
+      <option value="Maio">Maio</option>
+      <option value="Junho">Junho</option>
+      <option value="Julho">Julho</option>
+      <option value="Agosto">Agosto</option>
+      <option value="Setembro">Setembro</option>
+      <option value="Outubro">Outubro</option>
+      <option value="Novembro">Novembro</option>
+      <option value="Dezembro">Dezembro</option>
+    </select>
+
+    <h2>Registros</h2>
+    <ul id="lista"></ul>
+
+    <div style="max-width: 400px; margin-bottom: 40px">
+      <canvas id="graficoFinanceiro"></canvas>
+    </div>
+
+    <div style="max-width: 700px; margin-bottom: 40px">
+      <canvas id="graficoMensal"></canvas>
+    </div>
+
+    <div style="max-width: 700px; margin-bottom: 40px">
+      <canvas id="graficoLinha"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
